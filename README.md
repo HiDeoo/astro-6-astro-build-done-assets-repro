@@ -1,62 +1,74 @@
-# Astro Starter Kit: Blog
+# astro-6-astro-build-done-assets-repro
 
-```sh
-pnpm create astro@latest -- --template blog
+## Steps to reproduce
+
+1. Clone this repository
+1. Run `pnpm install`
+1. Run `pnpm build`
+
+An integration defined in `astro.config.mjs` is expected to log [`assets`](https://docs.astro.build/en/reference/integrations-reference/#assets-option) in the `astro:build:done` hook and it'll log a map containing no URLs:
+
+```
+🚨 [astro.config.mjs:14] assets: Map(5) {
+  '/about' => [],
+  '/blog' => [],
+  '/blog/[...slug]' => [],
+  '/rss.xml' => [],
+  '/' => []
+}
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Notes
 
-Features:
+- Running `pnpm add astro@5.18.1 @astrojs/mdx@4.3.14` and then `pnpm build` logs the expected URLs in the `assets` map:
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+  ```
+  🚨 [astro.config.mjs:14] assets: Map(5) {
+    '/about' => [
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/about/index.html',
+        …
+      }
+    ],
+    '/blog' => [
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/blog/index.html',
+        …
+      }
+    ],
+    '/blog/[...slug]' => [
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/blog/using-mdx/index.html',
+        …
+      },
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/blog/first-post/index.html',
+        …
+      },
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/blog/third-post/index.html',
+        …
+      },
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/blog/second-post/index.html',
+        …
+      },
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/blog/markdown-style-guide/index.html',
+        …
+      }
+    ],
+    '/rss.xml' => [
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/rss.xml',
+        …
+      }
+    ],
+    '/' => [
+      URL {
+        href: 'file:///Users/hideoo/Temp/astro-6-astro-build-done-assets-repro/dist/index.html',
+        …
+      }
+    ]
+  }
+  ```
